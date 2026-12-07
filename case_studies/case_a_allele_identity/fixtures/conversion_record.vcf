@@ -1,0 +1,12 @@
+##fileformat=VCFv4.2
+##comment=SYNTHETIC. Hand-written to mirror the records a LiftoverVcf run writes with REF/ALT swap recovery and original position and alleles enabled. The tool was not run to produce this file. Builds, contig, positions, alleles and site IDs are invented.
+##source_build=SYN-A
+##reference=SYN-B
+##contig=<ID=syn1,length=5000>
+##INFO=<ID=OriginalContig,Number=1,Type=String,Description="Contig of this record in the source build">
+##INFO=<ID=OriginalStart,Number=1,Type=Integer,Description="Position of this record in the source build">
+##INFO=<ID=OriginalAlleles,Number=.,Type=String,Description="REF and ALT of this record in the source build, written when they differ from the target build">
+##INFO=<ID=SwappedAlleles,Number=0,Type=Flag,Description="The source-build REF is the target-build ALT and the source-build ALT is the target-build REF">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+syn1	1450	SITE_CTRL	T	G	.	.	OriginalContig=syn1;OriginalStart=1200
+syn1	2550	SITE_SWAP	A	C	.	.	OriginalContig=syn1;OriginalStart=2300;OriginalAlleles=C,A;SwappedAlleles

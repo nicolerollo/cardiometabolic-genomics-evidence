@@ -1,0 +1,28 @@
+CASE A: ALLELE IDENTITY DURING BUILD CONVERSION (synthetic data)
+Sample SYNTH-01. Source build SYN-A holds the reads; target build SYN-B is the tool input.
+
+[1] Source-build evidence
+site        position    REF   ALT   REF reads   ALT reads   carried
+SITE_CTRL   syn1:1200   T     G     30          0           T/T
+SITE_SWAP   syn1:2300   C     A     28          0           C/C
+
+[2] Conversion record (source -> target)
+site        source      target      REF   ALT   SwappedAlleles
+SITE_CTRL   syn1:1200   syn1:1450   T     G     no
+SITE_SWAP   syn1:2300   syn1:2550   A     C     yes
+
+[3] Naive adjudication (swap status not read)
+site        target      GT    encodes  state                              carried role   allele identity
+SITE_CTRL   syn1:1450   0/0   T/T      read-supported reference           not recorded   PASS
+SITE_SWAP   syn1:2550   0/0   A/A      read-supported reference           not recorded   FAIL carried C/C
+
+[4] Swap-aware adjudication (swap status carried forward)
+site        target      GT    encodes  state                              carried role   allele identity
+SITE_CTRL   syn1:1450   0/0   T/T      read-supported reference           REF            PASS
+SITE_SWAP   syn1:2550   1/1   C/C      swap-reconstructed non-reference   ALT            PASS
+
+[5] Summary
+naive       coordinates at the converted position 2/2; allele identity preserved 1/2
+swap-aware  coordinates at the converted position 2/2; allele identity preserved 2/2
+Both runs place every site at the same converted coordinate. Only the swap-aware run
+writes the allele the reads support. Coordinate identity is not allele identity.

@@ -1,0 +1,4 @@
+observation_id	marker_id	build	contig	pos	ref	alt	ea	measure	value	trait	population_layer	signal_label	equivalence_key
+OBS_11	MK_1	SYNB1	synE	310	C	A	A	SIGNED_ADDITIVE	-2	TRAIT_A	POP_A	SIGNAL_A	
+OBS_12	MK_2	SYNB1	synE	620	T	G	G	SIGNED_ADDITIVE	+4	TRAIT_A	POP_A	SIGNAL_B	
+OBS_13	MK_3	SYNB1	synE	930	T	C	T	SIGNED_ADDITIVE	+6	TRAIT_A	POP_A	SIGNAL_C	

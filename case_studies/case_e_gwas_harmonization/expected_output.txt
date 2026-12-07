@@ -1,0 +1,45 @@
+CASE E: ASSOCIATION HARMONIZATION (synthetic data)
+
+[1] Sources and what their columns mean
+  SRC_1  order 1  strand plus  ref, alt = the two listed alleles (ref is NOT the genome reference); ea = effect allele
+  SRC_2  order 2  strand plus  effect_allele, other_allele
+
+[2] Study side: one aligned effect allele per exact allele identity (no genotype used)
+  OBS_11  SYNB1 synE:310 {A,C}  TRAIT_A POP_A SIGNAL_A
+          reported A -2  ->  aligned A -2  NEGATIVE (anchor OBS_11)
+  OBS_12  SYNB1 synE:620 {G,T}  TRAIT_A POP_A SIGNAL_B
+          reported G +4  ->  aligned G +4  POSITIVE (anchor OBS_12)
+  OBS_13  SYNB1 synE:930 {C,T}  TRAIT_A POP_A SIGNAL_C
+          reported T +6  ->  aligned T +6  POSITIVE (anchor OBS_13)
+  OBS_21  SYNB1 synE:310 {A,C}  TRAIT_A POP_B SIGNAL_A
+          reported C +3  ->  aligned A -3  NEGATIVE (anchor OBS_11)
+  OBS_22  SYNB1 synE:620 {G,T}  TRAIT_A POP_B SIGNAL_B
+          reported T +5  ->  aligned G -5  NEGATIVE (anchor OBS_12)
+
+[3] Direction between population layers (study side only)
+  OBS_11 vs OBS_21  CONCORDANT
+  OBS_12 vs OBS_22  DISCORDANT
+
+[4] Individual side: copies of the aligned effect allele
+  OBS_11  S1 REF=A ALT=C GT=0/1
+          genotype CALLED  ploidy 2  mapping MAPPED
+          EFFECT_IS_REF  dosage 1  -> HARMONIZED_ASSOCIATION
+  OBS_12  S2 REF=G ALT=T GT=1/1
+          genotype CALLED  ploidy 2  mapping MAPPED
+          EFFECT_IS_REF  dosage 0  -> HARMONIZED_ASSOCIATION
+  OBS_13  S3 REF=C ALT=A GT=0/1
+          genotype CALLED  ploidy 2  mapping UNRESOLVED (ALLELE_PAIR_MISMATCH)
+          UNRESOLVED  dosage -  -> UNRESOLVED_ALLELE_MAPPING
+  OBS_21  S1 REF=A ALT=C GT=0/1
+          genotype CALLED  ploidy 2  mapping MAPPED
+          EFFECT_IS_REF  dosage 1  -> HARMONIZED_ASSOCIATION
+  OBS_22  S2 REF=G ALT=T GT=1/1
+          genotype CALLED  ploidy 2  mapping MAPPED
+          EFFECT_IS_REF  dosage 0  -> HARMONIZED_ASSOCIATION
+
+[5] What a shortcut would have said
+  S1  'carrier only if effect == ALT': CARRIES_OTHER_ALLELE; effect-allele dosage: 1
+  S2  counting ALT copies: 2; effect-allele dosage: 0
+  S3  marker ID and position: same; allele pair: ALLELE_PAIR_MISMATCH; dosage: -
+
+No effects are added or counted across rows; no score, causal or individual-risk statement.

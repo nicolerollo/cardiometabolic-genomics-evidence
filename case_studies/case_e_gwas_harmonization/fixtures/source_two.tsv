@@ -1,0 +1,3 @@
+observation_id	marker_id	build	contig	pos	effect_allele	other_allele	measure	value	trait	population_layer	signal_label	equivalence_key
+OBS_21	MK_1	SYNB1	synE	310	C	A	SIGNED_ADDITIVE	+3	TRAIT_A	POP_B	SIGNAL_A	
+OBS_22	MK_2	SYNB1	synE	620	T	G	SIGNED_ADDITIVE	+5	TRAIT_A	POP_B	SIGNAL_B	

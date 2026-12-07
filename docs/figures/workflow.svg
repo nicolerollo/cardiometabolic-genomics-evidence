@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 1000" width="1100" height="1000" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Workflow and validation checks across four evidence layers</title>
+<desc id="d">A shared targeted foundation feeds pharmacogenomic, rare or Mendelian, and common-variant layers, which meet only at an integrated synthesis without an aggregate score.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7b8794"/></marker></defs>
+<rect width="1100" height="1000" fill="#ffffff"/>
+<rect x="230" y="16" width="640" height="56" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="39.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">One clinical exome (GRCh37): variants-only VCF and aligned reads</text>
+<text x="550.0" y="59.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">No gVCF, no genome sequencing</text>
+<line x1="550.0" y1="72" x2="550.0" y2="94" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="230" y="96" width="640" height="56" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="119.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Targeted foundation: candidate-gene panel;</text>
+<text x="550.0" y="139.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">symbol, coordinate and genome-build reconciliation</text>
+<path d="M550.0 152 V172 M190.0 172 H910.0" stroke="#7b8794" stroke-width="1.6" fill="none"/>
+<line x1="190.0" y1="172" x2="190.0" y2="190" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="190.0" y="212" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2933">Pharmacogenomics</text>
+<line x1="550.0" y1="172" x2="550.0" y2="190" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="550.0" y="212" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2933">Rare / Mendelian</text>
+<line x1="910.0" y1="172" x2="910.0" y2="190" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<text x="910.0" y="212" font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2933">Common variant</text>
+<rect x="20" y="232" width="340" height="72" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="190.0" y="253.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Structural locus: specialized caller;</text>
+<text x="190.0" y="273.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">model does not fit exome data,</text>
+<text x="190.0" y="293.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">closed as no-call</text>
+<circle cx="354" cy="232" r="11" fill="#1d4e89"/>
+<text x="354" y="237" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<rect x="20" y="328" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="190.0" y="349.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Absent required sites: reverse build</text>
+<text x="190.0" y="369.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">conversion, read evidence for every</text>
+<text x="190.0" y="389.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">defined ALT, site-level gate;</text>
+<text x="190.0" y="409.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">unresolved sites stay missing</text>
+<circle cx="354" cy="328" r="11" fill="#1d4e89"/>
+<text x="354" y="333" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">B</text>
+<line x1="190.0" y1="420" x2="190.0" y2="442" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="20" y="444" width="340" height="56" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="190.0" y="467.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">PharmCAT run;</text>
+<text x="190.0" y="487.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">primary output frozen</text>
+<line x1="190.0" y1="500" x2="190.0" y2="522" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="20" y="524" width="340" height="72" rx="7" fill="#ffffff" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="190.0" y="545.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Independent clinical assay</text>
+<text x="190.0" y="565.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">(external), compared only</text>
+<text x="190.0" y="585.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">after the freeze</text>
+<line x1="190.0" y1="596" x2="190.0" y2="618" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="20" y="620" width="340" height="112" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="190.0" y="641.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Differences investigated; two defects:</text>
+<text x="190.0" y="661.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">unread REF/ALT swaps (A) and a</text>
+<text x="190.0" y="681.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">cross-mapped call (C). Corrections</text>
+<text x="190.0" y="701.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">frozen as new versions;</text>
+<text x="190.0" y="721.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">other differences kept</text>
+<circle cx="354" cy="620" r="11" fill="#1d4e89"/>
+<text x="354" y="625" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">C</text>
+<circle cx="329" cy="620" r="11" fill="#1d4e89"/>
+<text x="329" y="625" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<rect x="380" y="232" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="253.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">First pass (not frozen): read-level</text>
+<text x="550.0" y="273.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">validation found a validity</text>
+<text x="550.0" y="293.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">problem in a candidate call</text>
+<text x="550.0" y="313.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">before interpretation</text>
+<circle cx="714" cy="232" r="11" fill="#1d4e89"/>
+<text x="714" y="237" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">D</text>
+<line x1="550.0" y1="324" x2="550.0" y2="346" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="380" y="348" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="369.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Rebuild: coding candidates in panel;</text>
+<text x="550.0" y="389.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">traceable build conversion;</text>
+<text x="550.0" y="409.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">alleles that became the new REF</text>
+<text x="550.0" y="429.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">held out of ALT annotation</text>
+<circle cx="714" cy="348" r="11" fill="#1d4e89"/>
+<text x="714" y="353" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<line x1="550.0" y1="440" x2="550.0" y2="462" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="380" y="464" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="485.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Frequency, prediction and clinical</text>
+<text x="550.0" y="505.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">assertion kept as separate</text>
+<text x="550.0" y="525.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">dimensions; "unavailable"</text>
+<text x="550.0" y="545.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">is never "rare"</text>
+<circle cx="714" cy="464" r="11" fill="#1d4e89"/>
+<text x="714" y="469" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">D</text>
+<line x1="550.0" y1="556" x2="550.0" y2="578" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="380" y="580" width="340" height="72" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="611.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Review queue and per-candidate</text>
+<text x="550.0" y="631.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">adjudication</text>
+<line x1="550.0" y1="652" x2="550.0" y2="674" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="380" y="676" width="340" height="56" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="699.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Frozen scoped negative;</text>
+<text x="550.0" y="719.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">uncertain variants retained</text>
+<rect x="740" y="232" width="340" height="72" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="910.0" y="253.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Literature-defined loci with explicit</text>
+<text x="910.0" y="273.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">coverage states</text>
+<text x="910.0" y="293.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">(not genotype-blind)</text>
+<rect x="740" y="328" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="910.0" y="359.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Systematic pathway rosters and</text>
+<text x="910.0" y="379.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">external GWAS evidence, each frozen</text>
+<text x="910.0" y="399.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">before genotype intersection</text>
+<line x1="910.0" y1="420" x2="910.0" y2="442" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="740" y="444" width="340" height="92" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="910.0" y="465.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Allele-aware build conversion;</text>
+<text x="910.0" y="485.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">per-source schemas read;</text>
+<text x="910.0" y="505.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">effect alleles and directions</text>
+<text x="910.0" y="525.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">harmonized</text>
+<circle cx="1074" cy="444" r="11" fill="#1d4e89"/>
+<text x="1074" y="449" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">E</text>
+<circle cx="1049" cy="444" r="11" fill="#1d4e89"/>
+<text x="1049" y="449" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">A</text>
+<line x1="910.0" y1="536" x2="910.0" y2="558" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="740" y="560" width="340" height="72" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="910.0" y="581.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Dosage of the harmonized effect</text>
+<text x="910.0" y="601.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">allele; ancestry layers compared</text>
+<text x="910.0" y="621.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">for direction</text>
+<circle cx="1074" cy="560" r="11" fill="#1d4e89"/>
+<text x="1074" y="565" font-size="14" font-weight="bold" text-anchor="middle" fill="#ffffff">E</text>
+<line x1="910.0" y1="632" x2="910.0" y2="654" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="740" y="656" width="340" height="76" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="910.0" y="679.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Descriptive blocks; reconciliation</text>
+<text x="910.0" y="699.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">with literature-defined loci;</text>
+<text x="910.0" y="719.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">no polygenic score</text>
+<line x1="190.0" y1="732" x2="190.0" y2="766" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="550.0" y1="732" x2="550.0" y2="766" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<line x1="910.0" y1="732" x2="910.0" y2="766" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="20" y="768" width="1060" height="60" rx="7" fill="#f5f7fa" stroke="#7b8794" stroke-width="1.4"/>
+<text x="550.0" y="793.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">Integrated synthesis: layers placed side by side, no aggregate score;</text>
+<text x="550.0" y="813.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">no-call, unresolved and out-of-scope states are carried forward</text>
+<line x1="550.0" y1="856" x2="550.0" y2="830" stroke="#7b8794" stroke-width="1.6" marker-end="url(#head)"/>
+<rect x="130" y="858" width="840" height="60" rx="7" fill="#ffffff" stroke="#7b8794" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="550.0" y="883.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">HLA typing from a separate project (external input): supersedes the tool's</text>
+<text x="550.0" y="903.0" font-size="15" font-weight="normal" text-anchor="middle" fill="#1f2933">"unknown"; also used for panel exclusion, a comparator cross-check and deferrals</text>
+<text x="20" y="952" font-size="14" font-weight="normal" text-anchor="start" fill="#52606d">Circled letters mark the methodological case studies:  A allele identity,  B callability,  C specialized loci,</text>
+<text x="20" y="974" font-size="14" font-weight="normal" text-anchor="start" fill="#52606d">D evidence classes,  E GWAS harmonization.  Dashed boxes are external inputs.</text>
+</svg>

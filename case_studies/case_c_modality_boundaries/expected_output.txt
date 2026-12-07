@@ -1,0 +1,70 @@
+Case C: specialized loci and data-modality boundaries (synthetic)
+
+[1] Inputs
+input modality (reads.sam @RG DS)   synthetic exome capture
+observed calls (observed_calls.vcf)  UNIQUE_SITE 0/1 C>T FILTER=PASS; PARALOG_SITE 0/1 A>G FILTER=PASS
+generic tool results                 STRUCT_LOCUS unknown; TYPED_LOCUS unknown
+specialized sources                  EXT-TYPING-01 for TYPED_LOCUS, separate earlier project (external input)
+
+[2] STRUCT_LOCUS: the structural caller completed
+  method                 depth-normalized structural-locus caller (synthetic stand-in)
+  run_status             completed
+  exit_code              0
+  total_copy_number      11
+  genotype               .
+  warning                uneven coverage; copy-number calls may be unreliable
+  coverage_dispersion    0.41
+  locus_mean_depth       120
+  model_assumes          whole-genome sequencing
+  boundary checks
+    yes  run completed
+    NO   model assumes whole-genome sequencing; input is synthetic exome capture
+    NO   genotype reported
+  QC symptoms shown, not used as criteria: total copy number 11; warning 'uneven coverage; copy-number calls may be unreliable'
+  state: structural no-call. A mean depth of 120 at the locus does not repair a model-data mismatch.
+
+[3] Read evidence at the observed heterozygous calls (samtools mpileup, MAPQ >= 20, base quality >= 20)
+site           depth  ALT  fraction  ALT strands  mean MAPQ  other mismatches  alternate hits
+                                     fwd/rev      REF/ALT    per read, REF/ALT REF / ALT
+UNIQUE_SITE       40   20     0.500  10/10        60/60      0.0/0.0           0/20 / 0/20
+PARALOG_SITE      59   11     0.186  6/5          60/27      0.0/2.0           40/48 / 11/11
+UNIQUE_SITE: reads over the site at any MAPQ 40, carrying ALT 20; after the MAPQ filter 40, carrying ALT 20
+PARALOG_SITE: reads over the site at any MAPQ 62, carrying ALT 14; after the MAPQ filter 59, carrying ALT 11
+
+[4] Linked mismatches and the paralogous copy
+UNIQUE_SITE: no mismatch shared by ALT reads; ALT reads with an alternate hit: 0/20
+PARALOG_SITE: mismatches shared by at least 80% of ALT reads at 1383, 1424; REF reads carrying them: 0/48
+              ALT reads whose site and linked bases equal the reference at their alternate hit: 11/11
+
+[5] Observed calls
+UNIQUE_SITE   observed call, read evidence consistent
+PARALOG_SITE  rejected observation: mapping ambiguity
+
+[6] Endpoints
+rule face_value
+  STRUCT_LOCUS  copy number 11; no genotype reported, read as no variant (reference function)
+  PARALOG_SITE  0/1 A>G
+  UNIQUE_SITE   0/1 C>T
+  TYPED_LOCUS   unknown
+  tool input: UNIQUE_SITE, PARALOG_SITE
+rule boundary
+  STRUCT_LOCUS  unresolved (structural no-call; copy number and genotype not used; no specialized result available)
+  PARALOG_SITE  no genotype (rejected observation: mapping ambiguity); kept out of tool input, not written as reference
+  UNIQUE_SITE   0/1 C>T (observed call, read evidence consistent)
+  TYPED_LOCUS   SYN-A / SYN-B (deferred to specialized source; generic result 'unknown' retained as that tool's own result)
+  tool input: UNIQUE_SITE
+
+[7] Checks
+rule face_value
+  no_forced_result        FAIL: STRUCT_LOCUS: COPY_NUMBER endpoint from a failed method
+  rejected_observation    FAIL: PARALOG_SITE: rejected observation: mapping ambiguity in tool input; PARALOG_SITE: reported as a genotype
+  specialized_precedence  FAIL: TYPED_LOCUS: specialized source EXT-TYPING-01 not used
+rule boundary
+  no_forced_result        PASS
+  rejected_observation    PASS
+  specialized_precedence  PASS
+
+[8] Summary
+face_value  checks failed 3/3; tool input UNIQUE_SITE, PARALOG_SITE; STRUCT_LOCUS copy_number; TYPED_LOCUS unknown
+boundary    checks failed 0/3; tool input UNIQUE_SITE; STRUCT_LOCUS unresolved; TYPED_LOCUS specialized
+invariant under rule boundary: HOLDS. A completed method that fails its boundary does not have its own output promoted to a genotype, copy number or implied reference.

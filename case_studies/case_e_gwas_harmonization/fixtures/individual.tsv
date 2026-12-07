@@ -1,0 +1,4 @@
+record_id	marker_id	build	contig	pos	ref	alt	gt	site_origin
+S1	MK_1	SYNB1	synE	310	A	C	0/1	BIALLELIC_SITE
+S2	MK_2	SYNB1	synE	620	G	T	1/1	BIALLELIC_SITE
+S3	MK_3	SYNB1	synE	930	C	A	0/1	BIALLELIC_SITE

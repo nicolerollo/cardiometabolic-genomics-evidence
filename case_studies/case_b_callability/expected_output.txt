@@ -1,0 +1,84 @@
+CASE B: AN ABSENT SITE IS NOT AUTOMATICALLY REFERENCE (synthetic data)
+Thresholds (demonstration values): usable depth >= 10; ALT signal at ALT fraction >= 0.05.
+
+[1] Required allele definitions and the variants-only VCF
+def     site           position    REF   ALT   kind       in VCF
+DEF01   SITE_PRESENT   syn2:300    G     A     SNV        yes (observed)
+DEF02   SITE_REF       syn2:600    C     T     SNV        absent
+DEF03   SITE_LOWFRAC   syn2:900    T     C     SNV        absent
+DEF04   SITE_MULTI     syn2:1200   A     G     SNV        absent
+DEF05   SITE_MULTI     syn2:1200   A     C     SNV        absent
+DEF06   SITE_REPEAT    syn2:1500   AT    A     deletion   absent
+DEF07   SITE_LOWDP     syn2:1800   G     T     SNV        absent
+DEF08   SITE_NOCOV     syn2:2100   C     A     SNV        absent
+Required sites: 7; present in the VCF: 1; absent: 6.
+
+[2] Read evidence at absent sites (samtools mpileup, MAPQ >= 20, base quality >= 20)
+site           depth   def    ALT   ALT reads  fraction   bases observed
+SITE_REF       32      DEF02  T     1          0.031      C:31 T:1
+SITE_LOWFRAC   40      DEF03  C     6          0.150      C:6 T:34
+SITE_MULTI     36      DEF04  G     0          0.000      A:31 C:5
+                       DEF05  C     5          0.139
+SITE_REPEAT    34      DEF06  -T    7          0.206      A:34
+SITE_LOWDP     6       DEF07  T     0          0.000      G:6
+SITE_NOCOV     0       DEF08  A     0          0.000      none
+
+[3] Rule absent_as_reference: every absent site is written as reference
+site           GT    states                                                    reference
+SITE_REF       0/0   DEF02 not examined                                        supported
+SITE_LOWFRAC   0/0   DEF03 not examined                                        UNSUPPORTED
+SITE_MULTI     0/0   DEF04 not examined; DEF05 not examined                    UNSUPPORTED
+SITE_REPEAT    0/0   DEF06 not examined                                        UNSUPPORTED
+SITE_LOWDP     0/0   DEF07 not examined                                        UNSUPPORTED
+SITE_NOCOV     0/0   DEF08 not examined                                        UNSUPPORTED
+Reference records written: 6; unsupported by the read evidence: 5; defined ALTs tested: 0/7, duplicated: 0 (FAIL allele conservation)
+
+[4] Rule depth_only: reference if usable depth >= 10
+site           GT    states                                                    reference
+SITE_REF       0/0   DEF02 depth 32 >= 10                                      supported
+SITE_LOWFRAC   0/0   DEF03 depth 40 >= 10                                      UNSUPPORTED
+SITE_MULTI     0/0   DEF04 depth 36 >= 10; DEF05 depth 36 >= 10                UNSUPPORTED
+SITE_REPEAT    0/0   DEF06 depth 34 >= 10                                      UNSUPPORTED
+SITE_LOWDP     .     DEF07 depth 6 < 10                                        -
+SITE_NOCOV     .     DEF08 depth 0 < 10                                        -
+Reference records written: 4; unsupported by the read evidence: 3; defined ALTs tested: 0/7, duplicated: 0 (FAIL allele conservation)
+
+[5] Rule first_alt_only: allele-specific evidence, first defined ALT per site only
+site           GT    states                                                    reference
+SITE_REF       0/0   DEF02 read-supported reference                            supported
+SITE_LOWFRAC   .     DEF03 ALT-signal review                                   -
+SITE_MULTI     0/0   DEF04 read-supported reference; DEF05 not tested          UNSUPPORTED
+SITE_REPEAT    .     DEF06 complex-allele review                               -
+SITE_LOWDP     .     DEF07 low-depth no-call                                   -
+SITE_NOCOV     .     DEF08 low-depth no-call                                   -
+Reference records written: 2; unsupported by the read evidence: 1; defined ALTs tested: 6/7, duplicated: 0 (FAIL allele conservation)
+
+[6] Rule allele_specific: every defined ALT tested, then the site-level gate
+site           GT    states                                                    reference
+SITE_REF       0/0   DEF02 read-supported reference                            supported
+SITE_LOWFRAC   .     DEF03 ALT-signal review                                   -
+SITE_MULTI     .     DEF04 read-supported reference; DEF05 ALT-signal review   -
+SITE_REPEAT    .     DEF06 complex-allele review                               -
+SITE_LOWDP     .     DEF07 low-depth no-call                                   -
+SITE_NOCOV     .     DEF08 low-depth no-call                                   -
+Reference records written: 1; unsupported by the read evidence: 0; defined ALTs tested: 7/7, duplicated: 0 (PASS allele conservation)
+
+[7] Tool input under allele_specific
+site           position    genotype        source
+SITE_PRESENT   syn2:300    observed call   from the variants-only VCF
+SITE_REF       syn2:600    0/0             written reference record
+SITE_LOWFRAC   syn2:900    missing         left missing
+SITE_MULTI     syn2:1200   missing         left missing
+SITE_REPEAT    syn2:1500   missing         left missing
+SITE_LOWDP     syn2:1800   missing         left missing
+SITE_NOCOV     syn2:2100   missing         left missing
+Duplicate coordinates in tool input: 0
+
+[8] Summary
+absent_as_reference  reference written 6/6; unsupported 5; ALTs tested 0/7
+depth_only           reference written 4/6; unsupported 3; ALTs tested 0/7
+first_alt_only       reference written 2/6; unsupported 1; ALTs tested 6/7
+allele_specific      reference written 1/6; unsupported 0; ALTs tested 7/7
+Absence from a variants-only VCF says only that no variant was called. Depth shows the site
+was covered, not which alleles the reads carry. A reference record is written only where
+every defined allele at the site has been tested and favors reference; the rest stay missing.

@@ -1,0 +1,11 @@
+field	value
+locus	STRUCT_LOCUS
+method	depth-normalized structural-locus caller (synthetic stand-in)
+run_status	completed
+exit_code	0
+total_copy_number	11
+genotype	.
+warning	uneven coverage; copy-number calls may be unreliable
+coverage_dispersion	0.41
+locus_mean_depth	120
+model_assumes	whole-genome sequencing

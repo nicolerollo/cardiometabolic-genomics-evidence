@@ -1,0 +1,132 @@
+CASE D: EVIDENCE CLASSES ARE NOT INTERCHANGEABLE (synthetic demonstration)
+
+[1] Toy validity criteria (demonstration parameters, not clinical or historical thresholds)
+  ALT fraction within 0.30 to 0.70
+  mean ALT base quality no more than 10 below mean REF
+  mean ALT mismatches elsewhere in the read no more than 2 above mean REF
+  mapping quality is reported, never used to pass a criterion
+
+[2] Read-level validity, derived from per-read records
+  obs  reads  ALT  fraction  base quality  mismatches   MAPQ    state
+                             REF / ALT     REF / ALT    REF/ALT
+  D1      25    5      0.20   39.0 / 9.0   0.00 / 5.00  50/50  READ_QC_FAILED
+       failed: ALT fraction 0.20 outside the toy heterozygous window 0.30 to 0.70
+       failed: mean ALT base quality 9.0 is 30.0 below REF (toy limit 10)
+       failed: mean ALT mismatches 5.00 exceed REF by 5.00 (toy limit 2)
+  D2      24   12      0.50   39.0 / 39.0  0.00 / 0.00  50/50  READ_QC_ADMISSIBLE
+
+  D3, D4, D5, D6, D7, D8, D9: CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    (declared call record only; no read-level review; not equivalent to READ_QC_ADMISSIBLE)
+
+[3] Observations: each evidence class in its own dimension
+  D1  GENE_D01  synD:1040:G>A  heterozygous  layers: rare_variant
+    validity      READ_QC_FAILED
+    consequence   missense MODERATE (principal transcript)
+    frequency     OBSERVED_RARE (0.0001; demonstration threshold 0.005)
+    prediction    STRONG 0.91 (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join BLANK
+    -> rare_variant: NOT_INTERPRETED_GENOTYPE_VALIDITY_FAILED
+         genotype not technically admissible
+         no evidence class (prediction, frequency, assertion) is used to interpret this observation
+         not a reference call: the observation is unresolved, not absent
+  D2  GENE_D02  synD:2040:C>T  heterozygous  layers: rare_variant
+    validity      READ_QC_ADMISSIBLE
+    consequence   missense MODERATE (principal transcript)
+    frequency     OBSERVED_RARE (0.0001; demonstration threshold 0.005)
+    prediction    STRONG 0.91 (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join MATCHED uncertain_significance
+    -> rare_variant: VUS_RETAINED
+         exact-allele assertion of uncertain significance; kept uncertain
+  D3  GENE_D03  synD:3040:A>AT  heterozygous  layers: rare_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    consequence   intronic LOW (principal transcript)
+    consequence   truncating HIGH (non-principal transcript)
+    frequency     OBSERVED_COMMON (0.35; demonstration threshold 0.005)
+    prediction    NOT_APPLICABLE (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join BLANK
+    -> rare_variant: NOT_ESTABLISHED_EXPLANATORY_IN_SCOPE
+         HIGH consequence on a non-principal transcript only; principal transcript: intronic LOW
+  D4  GENE_D04  synD:4040:T>C  heterozygous  layers: rare_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    consequence   missense MODERATE (principal transcript)
+    frequency     UNAVAILABLE (demonstration threshold 0.005)
+    prediction    NOT_SCORED (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join BLANK
+    -> rare_variant: REVIEW_REQUIRED
+         frequency unavailable: not evidence of rarity
+         assertion join BLANK: a lookup outcome, not evidence of absence
+         no exact-allele classification in the recorded lookups
+  D5  GENE_D05  synD:5040:G>C  heterozygous  layers: rare_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    consequence   missense MODERATE (principal transcript)
+    frequency     OBSERVED_RARE (0.0001; demonstration threshold 0.005)
+    prediction    NOT_SCORED (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join BLANK
+                  lookup synD:5040:G>C conflicting_pathogenicity_classifications (exact allele)
+                  lookup synD:5040:G>T pathogenic (different allele, not a match)
+    -> rare_variant: REVIEW_REQUIRED
+         conflicting classifications preserved, not resolved by this demonstration
+  D6  PGX_GENE_P1  synD:6040:C>A  heterozygous  layers: rare_variant, pgx
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    consequence   truncating HIGH (principal transcript)
+    frequency     OBSERVED_COMMON (0.02; demonstration threshold 0.005)
+    prediction    NOT_APPLICABLE (mock missense predictor; supporting only, never sets a state)
+    assertion     automated join MATCHED likely_benign
+    pgx           allele function no_function; gene endpoint UNRESOLVED
+    -> rare_variant: NOT_ESTABLISHED_EXPLANATORY_IN_SCOPE
+         exact-allele benign or likely benign assertion
+         discordant context kept: HIGH consequence on the principal transcript
+    -> pgx: PGX_ALLELE_RELEVANT_GENE_UNRESOLVED
+         allele function no_function: drug-response evidence, not disease evidence
+         gene-level endpoint unresolved: one allele does not establish a diplotype or phenotype
+  D7  PGX_GENE_P2  synD:7040:G>A  heterozygous  layers: pgx, common_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    pgx           allele function decreased_function; gene endpoint UNRESOLVED
+    association   TRAIT_Y BLOCK_2 effect +0.12 (effect allele carried, as supplied)
+    -> pgx: PGX_ALLELE_RELEVANT_GENE_UNRESOLVED
+         allele function decreased_function: drug-response evidence, not disease evidence
+         gene-level endpoint unresolved: one allele does not establish a diplotype or phenotype
+    -> common_variant: ASSOCIATION_CONTEXT_ONLY
+         population-level association with TRAIT_Y
+         does not establish causality, a causal gene or individual risk
+  D8  GENE_D08  synD:8040:C>T  heterozygous  layers: common_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    association   TRAIT_X BLOCK_1 effect +0.06 (effect allele carried, as supplied)
+    -> common_variant: ASSOCIATION_CONTEXT_ONLY
+         population-level association with TRAIT_X
+         does not establish causality, a causal gene or individual risk
+  D9  GENE_D08  synD:8090:A>G  heterozygous  layers: common_variant
+    validity      CALL_RECORD_ACCEPTABLE_READ_QC_NOT_PERFORMED
+    association   TRAIT_X BLOCK_1 effect +0.04 (effect allele carried, as supplied)
+    -> common_variant: ASSOCIATION_CONTEXT_ONLY
+         population-level association with TRAIT_X
+         does not establish causality, a causal gene or individual risk
+
+[4] Rare-variant layer summary
+  scope: observations D1, D2, D3, D4, D5, D6
+         synthetic genes GENE_D01, GENE_D02, GENE_D03, GENE_D04, GENE_D05, PGX_GENE_P1
+         called coding variants with consequence annotation; demonstration rarity threshold 0.005
+  review coverage: queued by consequence or frequency D2, D3, D4, D5, D6; reviewed on an exact assertion only none
+                   not queue-evaluated D1 (validity failed)
+                   read-reviewed D1, D2; others call-record level only
+  NOT_ESTABLISHED_EXPLANATORY_IN_SCOPE: D3, D6
+  NOT_INTERPRETED_GENOTYPE_VALIDITY_FAILED: D1
+  REVIEW_REQUIRED: D4, D5
+  VUS_RETAINED: D2
+  not assessed: structural and copy-number variation, repeat expansions, noncoding variation, positions without a call
+  status: SCOPED_NEGATIVE_PENDING_REVIEW. No observation is established as an explanation, but a scoped
+          negative is not yet supported: D4, D5 still require review.
+
+[5] Common-variant signals (block labels supplied as input)
+  TRAIT_X BLOCK_1: one signal; records D8 effect +0.06; D9 effect +0.04; effects listed, not summed
+  TRAIT_Y BLOCK_2: one signal; records D7 effect +0.12; effects listed, not summed
+
+[6] Synthesis
+  underlying observations: 9
+  D6: one observation, 2 interpretations (rare_variant, pgx)
+  D7: one observation, 2 interpretations (pgx, common_variant)
+  no field combines evidence classes; no score, burden, sign count or overall verdict
+
+Invariant: an observation is interpreted only within its own evidence class, and not at all once its
+genotype has failed technical validation; no class is converted into another, one observation counts
+once across layers, and nothing is summed into an aggregate.

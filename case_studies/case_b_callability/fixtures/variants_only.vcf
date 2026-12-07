@@ -1,0 +1,8 @@
+##fileformat=VCFv4.2
+##source=hand-written synthetic variants-only VCF (observed non-reference calls only)
+##contig=<ID=syn2,length=2400>
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	SYNTH-02
+syn2	300	SITE_PRESENT	G	A	.	PASS	.	GT:AD:DP	0/1:16,14:30
